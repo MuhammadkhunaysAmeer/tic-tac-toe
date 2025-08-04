@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>tic tac toe </title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: auto;
+                background-color: aquamarine;
+                font-family: Arial, Helvetica, sans-serif;
+                color: #333;
+                
+            }
+            .board {
+                display: grid;
+                grid-template-columns: repeat(3, 100px);
+                grid-template-rows: repeat(3, 100px);
+                gap: 5px;
+
+            }
+            .cell {
+                width: 100px;
+                height: 100px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                font-size: 36px;
+                font-weight: bold;
+                cursor: pointer
+            ;
+            border: 2px solid black;
+
+            }
+            .cell:hover {
+                background-color: lightgreen;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>tic tac toe game</h1>
+        <div class="board">
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+            <div class="cell" onclick="makeMove(this)"></div>
+        </div>
+    </body>
+    <script>
+         let currentPlayer = 'X';
+
+        function makeMove(cell) {
+            if (!cell.textContent) {
+                cell.textContent = currentPlayer;
+                currentPlayer = (currentPlayer === 'X') ? 'O' : 'X';
+            }
+        }
+    </script>
+</html>
